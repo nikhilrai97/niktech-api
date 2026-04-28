@@ -1,24 +1,58 @@
+```javascript
 const express = require("express");
-const app = express();
+const fetch = require("node-fetch"); // install dependency
 
+const app = express();
 app.use(express.json());
 
-app.post("/attendance", (req, res) => {
-  const id = req.body.fingerprint_id;
+// 👉 Render base URL
+const RENDER_BASE = "https://niktech-backend.onrender.com";
 
-  if (id == 8) {
-    res.json({ name: "Nikhil" });
-  } else {
-    res.json({ name: "Unknown" });
+// ===== ATTENDANCE (POST) =====
+app.post("/attendance", async (req, res) => {
+  try {
+    const response = await fetch(RENDER_BASE + "/attendance", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+
+    const data = await response.text(); // raw forward
+    res.status(response.status).send(data);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Bridge Error" });
   }
 });
 
-app.get("/check-enroll", (req, res) => {
-  res.json({ status: "none" });
+// ===== CHECK ENROLL (GET) =====
+app.get("/check-enroll", async (req, res) => {
+  try {
+    const response = await fetch(RENDER_BASE + "/check-enroll");
+    const data = await response.text();
+    res.status(response.status).send(data);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Bridge Error" });
+  }
 });
 
-app.post("/enroll-done", (req, res) => {
-  res.json({ status: "done" });
+// ===== ENROLL DONE (POST) =====
+app.post("/enroll-done", async (req, res) => {
+  try {
+    const response = await fetch(RENDER_BASE + "/enroll-done", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body),
+    });
+
+    const data = await response.text();
+    res.status(response.status).send(data);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Bridge Error" });
+  }
 });
 
-app.listen(3000, () => console.log("Server running"));
+app.listen(3000, () => console.log("Bridge running"));
+```
