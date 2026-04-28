@@ -1,4 +1,4 @@
-```javascript
+
 const express = require("express");
 const fetch = require("node-fetch"); // install dependency
 
@@ -55,4 +55,4 @@ app.post("/enroll-done", async (req, res) => {
 });
 
 app.listen(3000, () => console.log("Bridge running"));
-```
+
